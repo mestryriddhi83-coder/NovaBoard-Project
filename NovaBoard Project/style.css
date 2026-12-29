@@ -1,0 +1,423 @@
+/* 1. DESIGN TOKENS */
+:root {
+    --primary: #0d9488;
+    --secondary: #f97360;
+    --background: #f1f5f9;
+    --surface: rgba(255, 255, 255, 0.75);
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: rgba(255, 255, 255, 0.6);
+
+    --font-family: Arial, sans-serif;
+    --font-small: 14px;
+    --font-medium: 18px;
+    --font-large: 30px;
+
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+
+    --radius-small: 10px;
+    --radius-medium: 18px;
+    --radius-large: 24px;
+
+    --shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+    --transition: 0.3s ease;
+}
+
+/* 2. DARK THEME */
+body.dark-theme {
+    --background: #111827;
+    --surface: rgba(30, 41, 59, 0.85);
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* 3. RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+    transition: background var(--transition),
+                color var(--transition);
+}
+
+/* 4. SIDEBAR */
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    flex-shrink: 0;
+    background: #123b42;
+    color: white;
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 25px;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #5eead4;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: var(--radius-small);
+    transition: var(--transition);
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: var(--primary);
+    color: white;
+    transform: translateX(4px);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* 5. MAIN CONTENT */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-4);
+}
+
+/* 6. TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.topbar h1 {
+    font-size: var(--font-large);
+}
+
+.topbar p {
+    color: var(--muted);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.profile {
+    background: var(--surface);
+    padding: 10px 15px;
+    border-radius: var(--radius-small);
+}
+
+/* 7. THEME BUTTON */
+.theme-toggle {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: var(--radius-small);
+    cursor: pointer;
+    font-size: var(--font-small);
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    background: var(--secondary);
+    transform: translateY(-3px);
+}
+
+/* 8. RESPONSIVE DASHBOARD GRID */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+/* 9. GLASSMORPHISM CARDS */
+.stat-card,
+.activity,
+.progress {
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow);
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.stat-card {
+    padding: var(--space-3);
+}
+
+.stat-card:hover,
+.activity:hover,
+.progress:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.13);
+}
+
+.stat-card p {
+    color: var(--muted);
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    color: var(--primary);
+    margin: 12px 0;
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* 10. ACTIVITY AND PROGRESS */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+.activity,
+.progress {
+    padding: var(--space-3);
+}
+
+.activity h2,
+.progress h2 {
+    margin-bottom: 18px;
+}
+
+.update {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.update p {
+    overflow-wrap: anywhere;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: var(--secondary);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.progress p,
+.progress span {
+    color: var(--muted);
+}
+
+.progress-bar {
+    height: 12px;
+    background: #cbd5e1;
+    border-radius: 20px;
+    margin: 18px 0 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 20px;
+}
+
+.progress span {
+    font-size: 13px;
+}
+
+/* 11. FOOTER */
+footer {
+    text-align: center;
+    padding: var(--space-4) 0 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 12. ACCESSIBILITY */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+/* 13. 1440px LARGE DESKTOP */
+@media (min-width: 1440px) {
+    .main-content {
+        padding: 45px;
+    }
+
+    .stats {
+        gap: 30px;
+    }
+
+    .stat-card {
+        padding: 32px;
+    }
+}
+
+/* 14. 1024px LAPTOP */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 15. 768px TABLET */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar h1 {
+        font-size: 25px;
+    }
+}
+
+/* 16. 320px SMALL MOBILE */
+@media (max-width: 320px) {
+    .sidebar {
+        padding: 12px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .sidebar nav a {
+        font-size: 12px;
+        padding: 7px 9px;
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .profile,
+    .theme-toggle {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .activity,
+    .progress {
+        padding: 16px;
+    }
+
+    .update {
+        font-size: 13px;
+    }
+}
+
+/* 17. REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
